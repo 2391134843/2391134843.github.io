@@ -18,6 +18,15 @@
     <h1>Privacy settings</h1>
     <p id="status" role="status">This page does not record visits.</p>
     <button id="preference" type="button" hidden></button>
+    <h2>Optional reading statistics</h2>
+    <p>Off by default. If you enable this for the current tab, the homepage sends
+      counts of sections and papers visible for at least three seconds, their visible time,
+      repeat views, news expansions and selected link clicks. These are daily totals,
+      not a personal reading history. They are not linked to your visit record.</p>
+    <p>Only totals are saved, for up to 90 days. Turning this off stops future
+      contributions. It does not change totals already counted.</p>
+    <button type="button" id="reading-choice" aria-pressed="false" hidden></button>
+    <p><a href="./">Return to the homepage</a></p>
     <h2>How the counter works</h2>
     <p>The homepage uses a temporary tab ID to estimate sessions. It records page views,
       referral domains, campaign labels, approximate network region, masked IP, network provider,
@@ -29,6 +38,7 @@
   <script>
     const statusText = document.getElementById('status');
     const preference = document.getElementById('preference');
+    const reading = document.getElementById('reading-choice');
     const browserOptOut = navigator.globalPrivacyControl || ['1', 'yes'].includes(navigator.doNotTrack)
       || window.doNotTrack === '1' || navigator.msDoNotTrack === '1';
     function updatePreference(toggle = false) {
@@ -42,6 +52,7 @@
             sessionStorage.removeItem('blog:skip');
           } else {
             sessionStorage.setItem('blog:skip', '1');
+            sessionStorage.removeItem('blog:reading');
             sessionStorage.removeItem('blog:session');
           }
         }
@@ -49,12 +60,24 @@
         statusText.textContent = off ? 'Visit statistics are off for this tab.' : 'Visit statistics are on for this tab.';
         preference.textContent = off ? 'Turn on for this tab' : 'Turn off for this tab';
         preference.hidden = false;
+        reading.hidden = off;
+        const enabled = !off && sessionStorage.getItem('blog:reading') === 'opt-in-v1';
+        reading.setAttribute('aria-pressed',String(enabled));
+        reading.textContent = enabled ? 'Turn off reading statistics' : 'Enable reading statistics for this tab';
       } catch {
         preference.hidden = true;
+        reading.hidden = true;
         statusText.textContent = 'Tab storage is unavailable. Use Do Not Track or Global Privacy Control to opt out.';
       }
     }
     preference.addEventListener('click', () => updatePreference(true));
+    reading.addEventListener('click', () => {
+      try {
+        if (browserOptOut || sessionStorage.getItem('blog:skip') === '1') return;
+        if (sessionStorage.getItem('blog:reading') === 'opt-in-v1') sessionStorage.removeItem('blog:reading');
+        else sessionStorage.setItem('blog:reading', 'opt-in-v1');
+      } finally { updatePreference(); }
+    });
     window.addEventListener('pageshow', () => updatePreference());
     updatePreference();
   </script>

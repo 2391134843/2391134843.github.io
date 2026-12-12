@@ -122,7 +122,7 @@
           href="https://orcid.org/0009-0005-8626-0608">ORCID</A>] </P>
       <P><B>Email</B>: xltx_youxiang@qq.com or linyuli@stu.pku.edu.cn</P>
 
-      <H2>General</H2>
+      <H2 id="general">General</H2>
       <P>
         I am currently a Ph.D. candidate at the School of Computer Science, Peking University, pursuing a doctoral
         degree in Computer Science and Technology. My Ph.D. advisor is Professor <A
@@ -138,12 +138,12 @@
           href="https://www.researchgate.net/profile/Linyu-Li-9?_sg=xhcZvM9qZ_NoNkzoJTjT49WuItPoJ2XE86zJ2b-5bO8Z7xAeoeXzcET4zT7VZ8ankfmzfe8A5IqDWRA&_tp=eyJjb250ZXh0Ijp7ImZpcnN0UGFnZSI6Il9kaXJlY3QiLCJwYWdlIjoiX2RpcmVjdCJ9fQ">Researchgate</A>
         and <A href="https://orcid.org/0009-0005-8626-0608">ORCID</A>.</P>
       <!-- <P>His research interests include deep learning applied to natural language processing as well as programming languages. </P> -->
-      <H2>Research Interests</H2>
+      <H2 id="research">Research Interests</H2>
       <P>Knowledge Graph Completion/Representation Learning、 Applications of Knowledge Graphs、 Deep Learning and
         requirements Engineering.</P>
 
 <!-- ===== News Module ===== -->
-<H2>News</H2>
+<H2 id="news">News</H2>
 <div class="news-container">
   <!-- 默认展示最新的 8 条 -->
   <ul class="news-list" id="news-default">
@@ -191,7 +191,7 @@
     </ul>
   </div>
 
-  <span class="news-toggle" id="news-toggle" onclick="toggleNews()">[Show More]</span>
+  <button class="news-toggle" id="news-toggle" type="button" aria-controls="news-more" aria-expanded="false" style="border:0;background:none;font-family:inherit;padding:0" onclick="toggleNews()">[Show More]</button>
 </div>
 <!-- ===== End News Module ===== -->
 
@@ -202,16 +202,17 @@
     const isHidden = moreNews.style.display === "none";
 
     moreNews.style.display = isHidden ? "block" : "none";
+    toggleButton.setAttribute("aria-expanded", String(isHidden));
     toggleButton.textContent = isHidden ? "[Show Less]" : "[Show More]";
   }
 </script>
 
 
-      <H2>Selected Publications [<A href="https://scholar.google.com/citations?user=i8vyw3QAAAAJ&hl=zh-CN&oi=sra">Full
+      <H2 id="publications">Selected Publications [<A href="https://scholar.google.com/citations?user=i8vyw3QAAAAJ&hl=zh-CN&oi=sra">Full
           List</A>]</H2>
 
       <UL>
-        <LI>
+        <LI id="paper-graphseer">
           <P><B>Linyu Li,</B> Zhi Jin, Yuanpeng He, Haoran Duan, Dongming Jin, Wenchun Jing, Xuan Zhang,
             Gadeng Luosang, Nyima Tashi.
             GraphSeer: Multimodal Knowledge Graph Relational Image Retrieval with MLLMs.<BR>
@@ -220,7 +221,7 @@
         </LI>
       </UL>
       <UL>
-        <LI>
+        <LI id="paper-trkg">
           <P><B>Linyu Li,</B> Zhi Jin.
             TRKG: Two-Stage LLM Retrieval and Reinforcement Reranking for Biomedical Knowledge Graph Completion.<BR>
             <I>Bioinformatics.</I><BR>
@@ -228,7 +229,7 @@
         </LI>
       </UL>
       <UL>
-        <LI>
+        <LI id="paper-calibhyper">
           <P><B>Linyu Li,</B> Zhi Jin, Yuanpeng He, Dongming Jin, Huanyu Liu, Huanyao Zhang, Haoran Duan,
             Heng Tian, Gadeng Luosang, Nyima Tashi.
             CalibHyper: Chance-Corrected Relational Hypergraphs for Few-Shot Molecular Property Prediction.<BR>
@@ -237,7 +238,7 @@
         </LI>
       </UL>
       <UL>
-        <LI>
+        <LI id="paper-ecreason">
           <P><B>Linyu Li,</B> Zhi Jin, Yichi Zhang, Dongming Jin, Yuanpeng He, Huanyao Zhang, Xuan Zhang,
             Gadeng Luosang, Nyima Tashi.
             Knowledge before Reasoning: EC-Reason-Bench, a Training-Free Diagnostic Benchmark for LLM Enzyme Classification.<BR>
@@ -246,7 +247,7 @@
         </LI>
       </UL>
       <UL>
-        <LI>
+        <LI id="paper-a2da">
           <P><B>Linyu Li,</B> Zhi Jin, Yuanpeng He, Dongming Jin, Huanyu Liu, Haoran Duan, Xuan Zhang, Jin Zhang,
             Gadeng Luosang, Nyima Tashi.
             A2DA: Alignment-Distillation Synergistic Data Augmentation for Multilingual Knowledge Graph Completion.<BR>
@@ -255,7 +256,7 @@
         </LI>
       </UL>
       <UL>
-        <LI>
+        <LI id="paper-modalities">
           <P><B>LinYu Li,</B> Zhi Jin*, Yichi Zhang, Dongming Jin, Yuanpeng He, Haoran Duan, Gadeng Luosang, Nyima
             Tashi.
             When Modalities Remember: Continual Learning for Multimodal Knowledge Graphs.<BR>
@@ -264,7 +265,7 @@
         </LI>
       </UL>
       <UL>
-        <LI>
+        <LI id="paper-mortis">
           <P>Yichi Zhang, <B>LinYu Li,</B> Zhi Jin, Zhuo Chen, Lingbing Guo, Wen Zhang, Huajun Chen.
             MORTIS: Towards Multi-modal and Multi-scale Federated Knowledge Graph Completion.<BR>
             <I>IEEE Transactions on Knowledge and Data Engineering 2026 (SCI,JCR Q1 Top, CCF-A, IF: 8.9).</I><BR>
@@ -272,7 +273,7 @@
         </LI>
       </UL>
       <UL>
-        <LI>
+        <LI id="paper-evolve">
           <P><B>LinYu Li,</B> Zhi Jin*, Yuanpeng He, Dongming Jin, Yichi Zhang, Haoran Duan,Xuan Zhang, Nyima Tashi.
             Learning to Evolve: Bayesian-Guided Continual Knowledge Graph Embedding.<BR>
             <I>The Web Conference (WWW'2026 CCF-A Oral).</I><BR>
@@ -280,7 +281,7 @@
         </LI>
       </UL>
       <UL>
-        <LI>
+        <LI id="paper-fusion">
           <P><B>LinYu Li,</B> Zhi Jin*, Xuan Zhang, Haoran Duan, Jishu Wang, Zhengwei Tao, Haiyan Zhao, Xiaofeng Zhu.
             Multi-view Riemannian Manifolds Fusion Enhancement for Knowledge Graph Completion.<BR>
             <I>IEEE Transactions on Knowledge and Data Engineering 2025 (SCI,JCR Q1 Top, CCF-A, IF: 8.9).</I><BR>
@@ -288,7 +289,7 @@
         </LI>
       </UL>
       <UL>
-        <LI>
+        <LI id="paper-structure">
           <P><B>LinYu Li,</B> Zhi Jin*, Yichi Zhang, Dongming Jin, Chengfeng Dou, Yuanpeng He, Xuan Zhang, Haiyan Zhao.
             Towards Structure-aware Model for Multi-modal Knowledge Graph Completion.<BR>
             <I>IEEE Transactions on Multimedia 2025 (SCI,JCR Q1 Top, CCF-A, IF: 8.6).</I><BR>
@@ -297,7 +298,7 @@
       </UL>
 
       <UL>
-        <LI>
+        <LI id="paper-regularization">
           <P><B>LinYu Li,</B> Zhi Jin*, Yuanpeng He, Dongming Jin, Haoran Duan, Zhengwei Tao, Xuan Zhang, Jiandong Li.
             Rethinking Regularization Methods for Knowledge Graph Completion.<BR>
             <I>ArXiv preprint 2025.</I><BR>
@@ -308,7 +309,7 @@
 
       <!-- <UL> -->
       <UL>
-        <LI>
+        <LI id="paper-masking">
           <P>HaoRan Duan, Cheng Xie*, <B>LinYu Li</B>.
             Reserving-Masking-Reconstruction Model for Self-Supervised Heterogeneous Graph Representation<BR>
             <I>Proceedings of the 30th ACM SIGKDD Conference 2024 (CCF A)</I><BR>
@@ -318,7 +319,7 @@
 
 
 
-      <H2>Academic Services</H2>
+      <H2 id="service">Academic Services</H2>
       <ul>
         <!-- <li><B>Conference PC Member/Reviewer</B>: AAAI, IJCAI, ACL, EMNLP, ECML-PKDD. </li> -->
         <!-- <li><B>Journal Reviewer</B>:\n -->
@@ -353,7 +354,7 @@
 
       </ul>
 
-      <H2>Selected Awards</H2>
+      <H2 id="awards">Selected Awards</H2>
       <div style="display:flex;justify-content:space-between;gap:1em;margin-bottom:0.6em">
         <div style="flex:1;min-width:0;" title="中国科协青年科技人才培育工程博士生专项计划（计算机学会）">
           CAST Young Science and Technology Talent Cultivation Program<BR>
@@ -395,7 +396,7 @@
         <div style="float:left;">Outstanding Graduate of Yunnan University.</div>
         <div style="float:right;">2024</div>
       </div>
-      <H2>Internship Experience</H2>
+      <H2 id="internships">Internship Experience</H2>
       <div style="overflow:hidden;margin-bottom: 0.6em">
         <div style="float:left;">HUAWEI 2012 LAB</div>
         <div style="float:right;">2025.10 - 2026.01</div>
@@ -404,7 +405,7 @@
         <div style="float:left;">BAICHUAN</div>
         <div style="float:right;">2026.3 - Present</div>
       </div>
-      <H2>Invited Talks</H2>
+      <H2 id="talks">Invited Talks</H2>
       <div style="overflow:hidden;margin-bottom: 0.6em">
         <div style="float:left;"><strong>Presented at the NCIIP Conference</strong> </div>
         <div style="float:right;">May 2025, Guangzhou, China </div>
@@ -430,29 +431,14 @@
         <span id="visit-counter" aria-live="polite">Views: — · Today: —</span>
       </div>
 
-      <br><i>last update: 2026-12</i> · <a href="privacy.html">Privacy</a>
+      <br><i>last update: 2026-12</i> · <a href="privacy.html">Privacy &amp; analytics</a>
+      <span id="reading-status" hidden> · Optional reading statistics on</span>
           <!-- <a href="https://hits.seeyoufarm.com"><img src="https://hits.seeyoufarm.com/api/count/incr/badge.svg?url=https%3A%2F%2Fyao8839836.github.io&count_bg=%2379C83D&title_bg=%23555555&icon=&icon_color=%23E7E7E7&title=hits&edge_flat=false"/></a> -->
 
     </DIV>
   </DIV>
 
-  <!-- News Toggle Script -->
-  <script>
-    var newsExpanded = false;
-    function toggleNews() {
-      var moreNews = document.getElementById('news-more');
-      var toggleBtn = document.getElementById('news-toggle');
-      if (newsExpanded) {
-        moreNews.style.display = 'none';
-        toggleBtn.textContent = '[Show More]';
-        newsExpanded = false;
-      } else {
-        moreNews.style.display = 'block';
-        toggleBtn.textContent = '[Show Less]';
-        newsExpanded = true;
-      }
-    }
-  </script>
+  <script defer src="reading-analytics.js"></script>
   <script defer crossorigin="anonymous" referrerpolicy="no-referrer"
     integrity="sha384-w4rVMwx96PRnKMrm5jBVqxcq1lWRorrffs/PiunVbUPbzTTNbPgaw4hPxpwZauId"
     src="https://111.228.28.218/script.js"></script>
