@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy settings · Linyu Li</title>
+  <link rel="stylesheet" href="jemdoc.css">
+  <style>
+    main { max-width: 36em; margin: 2em auto; padding: 0 1em; }
+    p { line-height: 1.5; }
+    button { font: inherit; padding: .45em .8em; color: #224b8d; background: white; border: 1px solid; border-radius: 4px; cursor: pointer; }
+    footer { margin-top: 2em; color: #505862; font-size: .85em; }
+  </style>
+</head>
+<body>
+  <main>
+    <a href="./">Linyu Li · Home</a>
+    <h1>Privacy settings</h1>
+    <p id="status" role="status">This page does not record visits.</p>
+    <button id="preference" type="button" hidden></button>
+    <h2>How the counter works</h2>
+    <p>The homepage uses a temporary tab ID to estimate sessions. It records page views,
+      referral domains, campaign labels, approximate network region, masked IP, network provider,
+      device and browser information, visible time, scroll depth and link categories.</p>
+    <p>Details are kept for up to 90 days. The counter does not store full IP addresses or
+      precise device locations. It respects Do Not Track and Global Privacy Control.</p>
+    <footer>IP Geolocation by <a href="https://db-ip.com/" rel="noreferrer">DB-IP</a>.</footer>
+  </main>
+  <script>
+    const statusText = document.getElementById('status');
+    const preference = document.getElementById('preference');
+    const browserOptOut = navigator.globalPrivacyControl || ['1', 'yes'].includes(navigator.doNotTrack)
+      || window.doNotTrack === '1' || navigator.msDoNotTrack === '1';
+    function updatePreference(toggle = false) {
+      if (browserOptOut) {
+        statusText.textContent = 'Your browser has turned off visit statistics.';
+        return;
+      }
+      try {
+        if (toggle) {
+          if (sessionStorage.getItem('blog:skip') === '1') {
+            sessionStorage.removeItem('blog:skip');
+          } else {
+            sessionStorage.setItem('blog:skip', '1');
+            sessionStorage.removeItem('blog:session');
+          }
+        }
+        const off = sessionStorage.getItem('blog:skip') === '1';
+        statusText.textContent = off ? 'Visit statistics are off for this tab.' : 'Visit statistics are on for this tab.';
+        preference.textContent = off ? 'Turn on for this tab' : 'Turn off for this tab';
+        preference.hidden = false;
+      } catch {
+        preference.hidden = true;
+        statusText.textContent = 'Tab storage is unavailable. Use Do Not Track or Global Privacy Control to opt out.';
+      }
+    }
+    preference.addEventListener('click', () => updatePreference(true));
+    window.addEventListener('pageshow', () => updatePreference());
+    updatePreference();
+  </script>
+</body>
+</html>
